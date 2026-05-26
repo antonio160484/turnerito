@@ -1,0 +1,55 @@
+﻿@model turnerito_mvc.Models.HorarioAtencion
+
+@{
+	ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>HorarioAtencion</h4>
+<hr />
+<div class="row">
+	<div class="col-md-4">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="form-group">
+				<label asp-for="Dia" class="control-lavel"></label>
+				<select class="form-select" asp-for="Dia" asp-items="ViewBag.DiaSemana as SelectList"></select>
+				<span asp-validation-for="Dia" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="HoraInicio" class="control-label"></label>
+				<input asp-for="HoraInicio" class="form-control" type="time" />
+				<span asp-validation-for="HoraInicio" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="HoraFin" class="control-label"></label>
+				<input asp-for="HoraFin" class="form-control" type="time" />
+				<span asp-validation-for="HoraFin" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label class="control-label"> Duracion del Turno (en minutos)</label>
+				<input asp-for="DuracionTurno" class="form-control" />
+				<span asp-validation-for="DuracionTurno" class="text-danger"></span>
+			</div>
+			@* <div class="form-group">
+				<label asp-for="UsuarioId" class="control-label"></label>
+				<!--select asp-for="UsuarioId" class ="form-control" asp-items="ViewBag.UsuarioId"></-->
+				<input asp-for="UsuarioId" class="form-control" />
+			</div> *@
+			<div class="form-group">
+				<input type="submit" value="Create" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
+</div>
+
+<div>
+	<a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

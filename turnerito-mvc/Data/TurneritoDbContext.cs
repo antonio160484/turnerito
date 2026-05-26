@@ -10,6 +10,8 @@ namespace turnerito_mvc.Data
         {
         }
         public DbSet<Turno> Turnos { get; set; }
-        public DbSet<HorarioAtencion> HorariosAtencion { get; set; }    
+        public DbSet<HorarioAtencion> HorariosAtencion { get; set; }  
+        public DbSet<Servicio> Servicios { get; set; }
     }
+
 }

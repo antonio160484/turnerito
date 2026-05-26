@@ -12,6 +12,14 @@ builder.Services.AddDbContext<TurneritoDbContext>(options =>
 
 var app = builder.Build();
 
+// Poblamos la base de datos con datos iniciales (si es que no tiene)
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<TurneritoDbContext>();
+    DbSeeder.Seed(context);
+}
+
 
 
 // Configure the HTTP request pipeline.

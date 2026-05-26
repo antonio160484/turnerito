@@ -17,7 +17,7 @@ namespace turnerito_mvc.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.11")
+                .HasAnnotation("ProductVersion", "9.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -176,7 +176,6 @@ namespace turnerito_mvc.Migrations
                         .HasColumnType("time");
 
                     b.Property<string>("UsuarioId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
@@ -184,6 +183,23 @@ namespace turnerito_mvc.Migrations
                     b.HasIndex("UsuarioId");
 
                     b.ToTable("HorariosAtencion");
+                });
+
+            modelBuilder.Entity("turnerito_mvc.Models.Servicio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Servicios");
                 });
 
             modelBuilder.Entity("turnerito_mvc.Models.Turno", b =>
@@ -352,9 +368,7 @@ namespace turnerito_mvc.Migrations
                 {
                     b.HasOne("turnerito_mvc.Models.Usuario", "Usuario")
                         .WithMany("HorariosAtencion")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("UsuarioId");
 
                     b.Navigation("Usuario");
                 });
