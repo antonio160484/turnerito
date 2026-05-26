@@ -175,70 +175,17 @@ namespace turnerito_mvc.Migrations
                     b.Property<TimeSpan>("HoraInicio")
                         .HasColumnType("time");
 
-                    b.Property<string>("UsuarioId")
+                    b.Property<string>("ProfesionalId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UsuarioId");
+                    b.HasIndex("ProfesionalId");
 
                     b.ToTable("HorariosAtencion");
                 });
 
-            modelBuilder.Entity("turnerito_mvc.Models.Servicio", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Servicios");
-                });
-
-            modelBuilder.Entity("turnerito_mvc.Models.Turno", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Apellido")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<DateTime>("FechaHora")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Telefono")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("UsuarioId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
-
-                    b.ToTable("Turnos");
-                });
-
-            modelBuilder.Entity("turnerito_mvc.Models.Usuario", b =>
+            modelBuilder.Entity("turnerito_mvc.Models.Profesional", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -313,6 +260,59 @@ namespace turnerito_mvc.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("turnerito_mvc.Models.Servicio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Servicios");
+                });
+
+            modelBuilder.Entity("turnerito_mvc.Models.Turno", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClienteNombre")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("ClienteTelefono")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProfesionalId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("ServicioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProfesionalId");
+
+                    b.HasIndex("ServicioId");
+
+                    b.ToTable("Turnos");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -324,7 +324,7 @@ namespace turnerito_mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("turnerito_mvc.Models.Usuario", null)
+                    b.HasOne("turnerito_mvc.Models.Profesional", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -333,7 +333,7 @@ namespace turnerito_mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("turnerito_mvc.Models.Usuario", null)
+                    b.HasOne("turnerito_mvc.Models.Profesional", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -348,7 +348,7 @@ namespace turnerito_mvc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("turnerito_mvc.Models.Usuario", null)
+                    b.HasOne("turnerito_mvc.Models.Profesional", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -357,7 +357,7 @@ namespace turnerito_mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("turnerito_mvc.Models.Usuario", null)
+                    b.HasOne("turnerito_mvc.Models.Profesional", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -366,23 +366,29 @@ namespace turnerito_mvc.Migrations
 
             modelBuilder.Entity("turnerito_mvc.Models.HorarioAtencion", b =>
                 {
-                    b.HasOne("turnerito_mvc.Models.Usuario", "Usuario")
+                    b.HasOne("turnerito_mvc.Models.Profesional", "Profesional")
                         .WithMany("HorariosAtencion")
-                        .HasForeignKey("UsuarioId");
+                        .HasForeignKey("ProfesionalId");
 
-                    b.Navigation("Usuario");
+                    b.Navigation("Profesional");
                 });
 
             modelBuilder.Entity("turnerito_mvc.Models.Turno", b =>
                 {
-                    b.HasOne("turnerito_mvc.Models.Usuario", "Usuario")
+                    b.HasOne("turnerito_mvc.Models.Profesional", "Profesional")
                         .WithMany("Turnos")
-                        .HasForeignKey("UsuarioId");
+                        .HasForeignKey("ProfesionalId");
 
-                    b.Navigation("Usuario");
+                    b.HasOne("turnerito_mvc.Models.Servicio", "Servicio")
+                        .WithMany()
+                        .HasForeignKey("ServicioId");
+
+                    b.Navigation("Profesional");
+
+                    b.Navigation("Servicio");
                 });
 
-            modelBuilder.Entity("turnerito_mvc.Models.Usuario", b =>
+            modelBuilder.Entity("turnerito_mvc.Models.Profesional", b =>
                 {
                     b.Navigation("HorariosAtencion");
 

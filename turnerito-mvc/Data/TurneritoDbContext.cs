@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace turnerito_mvc.Data
 {
-    public class TurneritoDbContext : IdentityDbContext<Usuario>
+    public class TurneritoDbContext : IdentityDbContext<Profesional>
     {
         public TurneritoDbContext(DbContextOptions<TurneritoDbContext> options) : base(options)
         {

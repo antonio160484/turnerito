@@ -16,16 +16,16 @@
                 @Html.DisplayNameFor(model => model.FechaHora)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Nombre)
+                @Html.DisplayNameFor(model => model.ClienteNombre)
+            </th>
+           @*  <th>
+                @Html.DisplayNameFor(model => model.ClienteApellido)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteTelefono)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Apellido)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Telefono)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Usuario)
+                @Html.DisplayNameFor(model => model.Profesional)
             </th>
             <th></th>
         </tr>
@@ -37,16 +37,16 @@
                 @Html.DisplayFor(modelItem => item.FechaHora)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Nombre)
+                @Html.DisplayFor(modelItem => item.ClienteNombre)
             </td>
-            <td>
+           @*  <td>
                 @Html.DisplayFor(modelItem => item.Apellido)
+            </td> *@
+            <td>
+                @Html.DisplayFor(modelItem => item.ClienteTelefono)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Telefono)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Usuario.Id)
+                @Html.DisplayFor(modelItem => item.Profesional.Id)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

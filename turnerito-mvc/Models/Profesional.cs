@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace turnerito_mvc.Models
 {
-    public class Usuario : IdentityUser
+    public class Profesional : IdentityUser
     {
         [Required (ErrorMessage = "El campo 'Nombre' es obligatorio.")]
         [MaxLength(50, ErrorMessage = "El campo 'Nombre' no puede exceder los 50 caracteres.")]
@@ -11,7 +11,7 @@ namespace turnerito_mvc.Models
         [Required (ErrorMessage = "El campo 'Apellido' es obligatorio.")]
         [MaxLength(50, ErrorMessage = "El campo 'Apellido' no puede exceder los 50 caracteres.")]
         public string Apellido { get; set; }
-        public ICollection<Turno> Turnos { get; set; } = new List<Turno>();
-        public ICollection<HorarioAtencion> HorariosAtencion { get; set; } = new List<HorarioAtencion>();
+        public ICollection<Turno>? Turnos { get; set; }
+        public ICollection<HorarioAtencion>? HorariosAtencion { get; set; }
     }
 }

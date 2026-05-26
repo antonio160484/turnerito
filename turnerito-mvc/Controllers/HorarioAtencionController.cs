@@ -35,7 +35,7 @@ namespace turnerito_mvc.Controllers
             }
 
             var horarioAtencion = await _context.HorariosAtencion
-                .Include(h => h.Usuario)
+                .Include(h => h.Profesional)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (horarioAtencion == null)
             {
@@ -48,7 +48,7 @@ namespace turnerito_mvc.Controllers
         // GET: HorarioAtencion/Create
         public IActionResult Create()
         {
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id");
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id");
             ViewBag.DiaSemana = new SelectList(new[]
             {
                 new{Value = DayOfWeek.Monday, Text = "Lunes"},
@@ -76,7 +76,7 @@ namespace turnerito_mvc.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            //ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.UsuarioId);
+            //ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId  );
             return View(horarioAtencion);
         }
 
@@ -93,7 +93,7 @@ namespace turnerito_mvc.Controllers
             {
                 return NotFound();
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.UsuarioId);
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId);
             return View(horarioAtencion);
         }
 
@@ -129,7 +129,7 @@ namespace turnerito_mvc.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.UsuarioId);
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId);
             return View(horarioAtencion);
         }
 
@@ -142,7 +142,7 @@ namespace turnerito_mvc.Controllers
             }
 
             var horarioAtencion = await _context.HorariosAtencion
-                .Include(h => h.Usuario)
+                .Include(h => h.Profesional)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (horarioAtencion == null)
             {

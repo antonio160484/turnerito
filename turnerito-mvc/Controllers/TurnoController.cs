@@ -22,7 +22,7 @@ namespace turnerito_mvc.Controllers
         // GET: Turno
         public async Task<IActionResult> Index()
         {
-            var turneritoDbContext = _context.Turnos.Include(t => t.Usuario);
+            var turneritoDbContext = _context.Turnos.Include(t => t.Profesional);
             return View(await turneritoDbContext.ToListAsync());
         }
 
@@ -35,7 +35,7 @@ namespace turnerito_mvc.Controllers
             }
 
             var turno = await _context.Turnos
-                .Include(t => t.Usuario)
+                .Include(t => t.Profesional)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (turno == null)
             {
@@ -48,7 +48,7 @@ namespace turnerito_mvc.Controllers
         // GET: Turno/Create
         public IActionResult Create()
         {
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id");
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id");
             return View();
         }
 
@@ -65,7 +65,7 @@ namespace turnerito_mvc.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", turno.UsuarioId);
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", turno.ProfesionalId);
             return View(turno);
         }
 
@@ -82,7 +82,7 @@ namespace turnerito_mvc.Controllers
             {
                 return NotFound();
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", turno.UsuarioId);
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", turno.ProfesionalId);
             return View(turno);
         }
 
@@ -91,7 +91,7 @@ namespace turnerito_mvc.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FechaHora,Nombre,Apellido,Telefono,UsuarioId")] Turno turno)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,FechaHora,Nombre,Apellido,Telefono,ProfesionalId")] Turno turno)
         {
             if (id != turno.Id)
             {
@@ -118,7 +118,7 @@ namespace turnerito_mvc.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Users, "Id", "Id", turno.UsuarioId);
+            ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", turno.ProfesionalId);
             return View(turno);
         }
 
@@ -131,7 +131,7 @@ namespace turnerito_mvc.Controllers
             }
 
             var turno = await _context.Turnos
-                .Include(t => t.Usuario)
+                .Include(t => t.Profesional)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (turno == null)
             {

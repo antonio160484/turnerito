@@ -14,7 +14,7 @@ namespace turnerito_mvc.Models
         [Required (ErrorMessage = "El campo 'Duración del Turno' es obligatorio.")]
         public int DuracionTurno { get; set; }
         
-        public string? UsuarioId { get; set; }
-        public Usuario? Usuario { get; set; }
+        public string? ProfesionalId { get; set; }
+        public Profesional? Profesional { get; set; }
     }
 }
