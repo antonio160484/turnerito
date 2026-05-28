@@ -57,8 +57,11 @@ namespace turnerito_mvc.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,FechaHora,Nombre,Apellido,Telefono,UsuarioId")] Turno turno)
+        public async Task<IActionResult> Create( Turno turno)
         {
+
+
+
             if (ModelState.IsValid)
             {
                 _context.Add(turno);
@@ -91,7 +94,7 @@ namespace turnerito_mvc.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FechaHora,Nombre,Apellido,Telefono,ProfesionalId")] Turno turno)
+        public async Task<IActionResult> Edit(int id,  Turno turno)
         {
             if (id != turno.Id)
             {
@@ -159,6 +162,49 @@ namespace turnerito_mvc.Controllers
         private bool TurnoExists(int id)
         {
             return _context.Turnos.Any(e => e.Id == id);
+        }
+
+        // Mover el método ObtenerHorariosDisponibles fuera de Create y declararlo como acción del controlador
+
+        [HttpGet]
+        public JsonResult ObtenerHorariosDisponibles(DateTime fecha)
+        {
+            // 1. Averiguamos qué día de la semana seleccionó el cliente (ej: Wednesday)
+            DayOfWeek diaSemana = fecha.DayOfWeek;
+
+            // 2. Vamos a la BD a buscar la configuración de atención para ese día específico
+            var configuracionHorario = _context.HorariosAtencion
+                .FirstOrDefault(h => h.Dia == diaSemana);
+
+            // CONTROL DE SEGURIDAD: Si ese día no trabaja (ej: un Domingo), devolvemos lista vacía
+            if (configuracionHorario == null)
+            {
+                return Json(new List<string>());
+            }
+
+            // 3. Usamos los datos reales de la BD para el ciclo en memoria
+            var horariosDelDia = new List<TimeSpan>();
+            TimeSpan horaInicio = configuracionHorario.HoraInicio; // <-- Dinámico desde BD
+            TimeSpan horaFin = configuracionHorario.HoraFin;       // <-- Dinámico desde BD
+
+            while (horaInicio < horaFin)
+            {
+                horariosDelDia.Add(horaInicio);
+                horaInicio = horaInicio.Add(TimeSpan.FromMinutes(60));
+            }
+
+            // 4. Buscamos los turnos ya ocupados para esa fecha
+            var ocupados = _context.Turnos
+                .Where(t => t.FechaHora.Date == fecha.Date)
+                .Select(t => t.FechaHora.TimeOfDay)
+                .ToList();
+
+            // 5. Filtramos
+            var disponibles = horariosDelDia.Except(ocupados)
+                .Select(h => h.ToString(@"hh\:mm"))
+                .ToList();
+
+            return Json(disponibles);
         }
     }
 }

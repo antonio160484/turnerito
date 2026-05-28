@@ -1,7 +1,7 @@
 ﻿@model turnerito_mvc.Models.Turno
 
 @{
-    ViewData["Title"] = "Create";
+	ViewData["Title"] = "Create";
 }
 
 <h1>Create</h1>
@@ -9,44 +9,101 @@
 <h4>Turno</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="FechaHora" class="control-label"></label>
-                <input asp-for="FechaHora" class="form-control" />
-                <span asp-validation-for="FechaHora" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ClienteNombre" class="control-label"></label>
-                <input asp-for="ClienteNombre" class="form-control" />
-                <span asp-validation-for="ClienteNombre" class="text-danger"></span>
-            </div>
-          @*   <div class="form-group">
+	<div class="col-md-4">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="form-group mb-3">
+				<label class="control-label">Seleccioná el Día</label>
+				<input type="date" id="fechaSeleccionada" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+			</div>
+
+			<div class="form-group mb-3">
+				<label class="control-label">Horarios Disponibles</label>
+				<div id="contenedorHorarios" class="d-flex flex-wrap gap-2">
+					<span class="text-muted">Seleccioná un día para ver los horarios...</span>
+				</div>
+			</div>
+
+			<input type="hidden" id="FechaHora" name="FechaHora" />
+			<div class="form-group">
+				<label asp-for="ClienteNombre" class="control-label"></label>
+				<input asp-for="ClienteNombre" class="form-control" />
+				<span asp-validation-for="ClienteNombre" class="text-danger"></span>
+			</div>
+			@*   <div class="form-group">
                 <label asp-for="Apellido" class="control-label"></label>
                 <input asp-for="Apellido" class="form-control" />
                 <span asp-validation-for="Apellido" class="text-danger"></span>
             </div> *@
-            <div class="form-group">
-                <label asp-for="ClienteTelefono" class="control-label"></label>
-                <input asp-for="ClienteTelefono" class="form-control" />
-                <span asp-validation-for="ClienteTelefono" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ProfesionalId" class="control-label"></label>
-                <select asp-for="ProfesionalId" class ="form-control" asp-items="ViewBag.ProfesionalId"></select>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+			<div class="form-group">
+				<label asp-for="ClienteTelefono" class="control-label"></label>
+				<input asp-for="ClienteTelefono" class="form-control" />
+				<span asp-validation-for="ClienteTelefono" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="ProfesionalId" class="control-label"></label>
+				<select asp-for="ProfesionalId" class="form-control" asp-items="ViewBag.ProfesionalId"></select>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Create" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+	<a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+    <script>
+        document.getElementById("fechaSeleccionada").addEventListener("change", function () {
+            const fecha = this.value;
+            const contenedor = document.getElementById("contenedorHorarios");
+            
+            if (!fecha) return;
+
+            contenedor.innerHTML = '<span class="text-primary">Buscando horarios...</span>';
+
+            // Llamamos al método del controlador pasándole la fecha
+            fetch(`/Turno/ObtenerHorariosDisponibles?fecha=${fecha}`)
+                .then(response => response.json())
+                .then(horarios => {
+                    contenedor.innerHTML = ""; // Limpiamos el mensaje de carga
+
+                    if (horarios.length === 0) {
+                        contenedor.innerHTML = '<span class="text-danger">No hay horarios disponibles para este día.</span>';
+                        return;
+                    }
+
+                    // Dibujamos una pastilla/botón por cada horario disponible
+                    horarios.forEach(hora => {
+                        const boton = document.createElement("button");
+                        boton.type = "button";
+                        boton.className = "btn btn-outline-primary m-1 pastilla-horario";
+                        boton.innerText = hora;
+                        
+                        // Al hacer click en la pastilla
+                        boton.addEventListener("click", function () {
+                            // Deseleccionar el botón anterior si lo hubiera
+                            document.querySelectorAll(".pastilla-horario").forEach(b => b.classList.replace("btn-primary", "btn-outline-primary"));
+                            // Seleccionar el actual
+                            this.classList.replace("btn-outline-primary", "btn-primary");
+                            
+                            // Guardamos la combinación de Fecha + Hora en el input oculto
+                            document.getElementById("FechaHora").value = `${fecha}T${hora}:00`;
+                        });
+
+                        contenedor.appendChild(boton);
+                    });
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    contenedor.innerHTML = '<span class="text-danger">Error al cargar horarios.</span>';
+                });
+        });
+    </script>
 }

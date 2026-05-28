@@ -7,27 +7,37 @@ namespace turnerito_mvc.Data
         public static void Seed(TurneritoDbContext context)
         {
             context.Database.EnsureCreated();
-            if (context.Servicios.Any())
+
+            if (!context.Servicios.Any())
             {
-                return;   // La base de datos ya fue poblada (seeded). Salimos del método.
+                var serviciosIniciales = new List<Servicio>
+                {
+                    new Servicio { Nombre = "Perfilado de Cejas" },
+                    new Servicio { Nombre = "Lifting de Pestañas" },
+                    new Servicio { Nombre = "Extensiones Clásicas" },
+                    new Servicio { Nombre = "Volumen Ruso" },
+                    new Servicio { Nombre = "Laminado de Cejas" },
+                    new Servicio { Nombre = "Service Pestañas" }
+                };
+
+                context.Servicios.AddRange(serviciosIniciales);
+                context.SaveChanges();
             }
 
-            // 2. Si estaba vacía, creamos la lista de servicios (Fijate que no le pongo ID)
-            var serviciosIniciales = new List<Servicio>
-        {
-            new Servicio { Nombre = "Perfilado de Cejas"},
-            new Servicio { Nombre = "Lifting de Pestañas"},
-            new Servicio { Nombre = "Extensiones Clásicas"},
-            new Servicio { Nombre = "Volumen Ruso"},
-            new Servicio { Nombre = "Laminado de Cejas"},
-            new Servicio { Nombre = "Service Pestañas"}
-        };
+            if (!context.HorariosAtencion.Any())
+            {
+                var horariosAtencionIniciales = new List<HorarioAtencion>
+                {
+                    new HorarioAtencion { Dia = DayOfWeek.Monday, HoraInicio = new TimeSpan(9, 0, 0), HoraFin = new TimeSpan(18, 0, 0), DuracionTurno = 60 },
+                    new HorarioAtencion { Dia = DayOfWeek.Tuesday, HoraInicio = new TimeSpan(9, 0, 0), HoraFin = new TimeSpan(18, 0, 0), DuracionTurno = 60 },
+                    new HorarioAtencion { Dia = DayOfWeek.Wednesday, HoraInicio = new TimeSpan(9, 0, 0), HoraFin = new TimeSpan(18, 0, 0), DuracionTurno = 60 },
+                    new HorarioAtencion { Dia = DayOfWeek.Thursday, HoraInicio = new TimeSpan(9, 0, 0), HoraFin = new TimeSpan(18, 0, 0), DuracionTurno = 60 },
+                    new HorarioAtencion { Dia = DayOfWeek.Friday, HoraInicio = new TimeSpan(9, 0, 0), HoraFin = new TimeSpan(18, 0, 0), DuracionTurno = 60 }
+                };
 
-            // 3. Los agregamos al contexto y guardamos
-            context.Servicios.AddRange(serviciosIniciales);
-            context.SaveChanges();
-
+                context.HorariosAtencion.AddRange(horariosAtencionIniciales);
+                context.SaveChanges();
+            }
         }
-
     }
 }
