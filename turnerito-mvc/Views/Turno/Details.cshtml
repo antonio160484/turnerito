@@ -1,46 +1,121 @@
 ﻿@model turnerito_mvc.Models.Turno
 
+
+
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalle del Turno";
 }
 
-<h1>Details</h1>
+<style>
+    :root {
+        --estetica-primary: #9D7374;       /* Rosa viejo / Malva */
+        --estetica-primary-light: #F5EBEB; /* Rosa pastel muy suave */
+        --estetica-dark: #3A3232;          /* Marrón oscuro para textos */
+        --estetica-bg: #F8F5F4;            /* Fondo general arena suave */
+    }
 
-<div>
-    <h4>Turno</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FechaHora)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FechaHora)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ClienteNombre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ClienteNombre)
-        </dd>
-       @*  <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Apellido)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Apellido)
-        </dd> *@
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ClienteTelefono)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ClienteTelefono)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Profesional)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Profesional.Id)
-        </dd>
-    </dl>
+    body {
+        background-color: var(--estetica-bg);
+        font-family: 'Inter', sans-serif;
+        color: var(--estetica-dark);
+    }
+
+    .btn-estetica-primary {
+        background-color: var(--estetica-primary);
+        color: white;
+        border: none;
+    }
+    .btn-estetica-primary:hover {
+        background-color: #855F60;
+        color: white;
+    }
+
+    .bg-estetica-pill {
+        background-color: var(--estetica-primary-light);
+        color: var(--estetica-primary);
+    }
+
+    /* Bordes redondeados modernos para las tarjetas */
+    .card-bento {
+        border-radius: 1rem;
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+</style>
+
+<div class="container py-5" style="max-width: 700px;">
+
+    <div class="text-center text-md-start mb-4">
+        <div class="d-inline-flex align-items-center gap-2 mb-2 bg-success-subtle text-success px-3 py-1 rounded-pill small fw-bold text-uppercase tracking-wider">
+            <span class="p-1 bg-success rounded-circle"></span>
+            Turno Confirmado
+        </div>
+        <h2 class="display-6 fw-bold text-dark mb-1">
+            @Model.Servicio?.Nombre
+        </h2>
+        <p class="text-muted fw-semibold">@Model.ClienteNombre</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        
+        <div class="col-12 col-md-6">
+            <div class="card h-100 p-4 shadow-sm bg-white card-bento d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="bg-estetica-pill p-3 rounded-3 d-flex align-items-center justify-content-center">
+                        <span class="material-symbols-outlined">calendar_today</span>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.75rem; tracking-spacing: 1px;">Fecha asignada</small>
+                        <span class="fs-5 fw-bold text-dark">@Model.FechaHora.ToString("dd 'de' MMMM, yyyy")</span>
+                    </div>
+                </div>
+                <div class="ps-5 pt-2">
+                    <h3 class="display-6 fw-black m-0" style="color: var(--estetica-primary); font-weight: 900;">
+                        @Model.FechaHora.ToString("HH:mm") hs
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="card h-100 p-4 shadow-sm bg-white card-bento">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="bg-estetica-pill p-3 rounded-3 d-flex align-items-center justify-content-center">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.75rem;">Contacto Cliente</small>
+                        <span class="fs-5 fw-bold text-dark">@Model.ClienteTelefono</span>
+                    </div>
+                </div>
+                <div class="ps-5 pt-2">
+                    <span class="badge bg-light text-secondary border px-3 py-2 rounded-2">Recordatorio enviado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card p-4 shadow-sm bg-white card-bento border-start border-4" style="border-left-color: var(--estetica-primary) !important;">
+                <small class="text-muted fw-bold text-uppercase d-block mb-2" style="font-size: 0.75rem;">Notas del Turno</small>
+                <p class="mb-0 text-secondary fst-italic lh-base">
+                    "Por favor, asistir con el rostro limpio para el tratamiento. En caso de tener que reprogramar o cancelar, agradeceríamos avisar con 24 hs de anticipación."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row gap-3">
+        <a asp-action="Edit" asp-route-id="@Model.Id" 
+           class="btn btn-estetica-primary py-3 px-4 rounded-3 flex-grow-1 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined" style="font-size: 1.25rem;">edit_calendar</span>
+            Modificar fecha / hora
+        </a>
+        
+        <a asp-action="Delete" asp-route-id="@Model.Id" 
+           class="btn btn-light py-3 px-4 rounded-3 flex-grow-1 fw-bold text-secondary border">
+            Cancelar Turno
+        </a>
+    </div>
+
 </div>
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |

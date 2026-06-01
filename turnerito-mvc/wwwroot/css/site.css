@@ -29,3 +29,72 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Variables globales de diseño */
+:root {
+    --estetica-primary: #9D7374; /* Rosa viejo / Malva */
+    --estetica-primary-light: #F5EBEB; /* Rosa pastel muy suave */
+    --estetica-dark: #3A3232; /* Marrón oscuro para textos */
+    --estetica-bg: #F8F5F4; /* Fondo general arena suave */
+}
+
+body {
+    background-color: var(--estetica-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--estetica-dark);
+}
+
+/* Botones personalizados */
+.btn-estetica-primary {
+    background-color: var(--estetica-primary);
+    color: white;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+    .btn-estetica-primary:hover {
+        background-color: #855F60;
+        color: white;
+    }
+
+/* Pastillas de estado / Detalles */
+.bg-estetica-pill {
+    background-color: var(--estetica-primary-light);
+    color: var(--estetica-primary);
+}
+
+/* Estilo para las Tarjetas Bento */
+.card-bento {
+    border-radius: 1rem;
+    border: 1px solid rgba(0,0,0,0.04);
+    background-color: #ffffff;
+}
+
+/* Estilo especial para los radio buttons de los horarios (Las Pastillas) */
+.btn-check-horario {
+    display: none; /* Escondemos el circulito feo del radio button */
+}
+
+.label-horario {
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 50px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-check-horario:checked + .label-horario {
+    background-color: var(--estetica-primary);
+    color: white;
+    border-color: var(--estetica-primary);
+    box-shadow: 0 4px 12px rgba(157, 115, 116, 0.2);
+}
+
+.label-horario:hover:not(.btn-check-horario:checked + .label-horario) {
+    background-color: var(--estetica-primary-light);
+    color: var(--estetica-primary);
+    border-color: var(--estetica-primary-light);
+}

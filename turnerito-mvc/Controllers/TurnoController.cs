@@ -23,6 +23,7 @@ namespace turnerito_mvc.Controllers
         public async Task<IActionResult> Index()
         {
             var turneritoDbContext = _context.Turnos.Include(t => t.Profesional);
+            
             return View(await turneritoDbContext.ToListAsync());
         }
 
@@ -49,6 +50,7 @@ namespace turnerito_mvc.Controllers
         public IActionResult Create()
         {
             ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id");
+            ViewBag.Servicios = new SelectList(_context.Servicios, "Id", "Nombre");
             return View();
         }
 

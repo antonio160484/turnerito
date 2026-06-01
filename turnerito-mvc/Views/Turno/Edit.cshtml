@@ -1,48 +1,97 @@
 ﻿@model turnerito_mvc.Models.Turno
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Reprogramar Turno";
 }
 
-<h1>Edit</h1>
+<div class="container py-5" style="max-width: 900px;">
 
-<h4>Turno</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="FechaHora" class="control-label"></label>
-                <input asp-for="FechaHora" class="form-control" />
-                <span asp-validation-for="FechaHora" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ClienteNombre" class="control-label"></label>
-                <input asp-for="ClienteNombre" class="form-control" />
-                <span asp-validation-for="ClienteNombre" class="text-danger"></span>
-            </div>
-          @*   <div class="form-group">
-                <label asp-for="Apellido" class="control-label"></label>
-                <input asp-for="Apellido" class="form-control" />
-                <span asp-validation-for="Apellido" class="text-danger"></span>
-            </div> *@
-            <div class="form-group">
-                <label asp-for="ClienteTelefono" class="control-label"></label>
-                <input asp-for="ClienteTelefono" class="form-control" />
-                <span asp-validation-for="ClienteTelefono" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ProfesionalId" class="control-label"></label>
-                <select asp-for="ProfesionalId" class="form-control" asp-items="ViewBag.ProfesionalId"></select>
-                <span asp-validation-for="ProfesionalId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+    <div class="text-center text-md-start mb-4">
+        <div class="d-inline-flex align-items-center gap-2 mb-2 bg-estetica-pill px-3 py-1 rounded-pill small fw-bold text-uppercase tracking-wider">
+            <span class="material-symbols-outlined font-size-sm align-middle">edit_calendar</span>
+            Panel de Administración
+        </div>
+        <h2 class="display-6 fw-bold text-dark mb-1">Reprogramar Turno</h2>
+        <p class="text-muted fw-semibold">Modificá la fecha y hora del turno seleccionado.</p>
     </div>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ClienteNombre" />
+        <input type="hidden" asp-for="ClienteTelefono" />
+        <input type="hidden" asp-for="ServicioId" />
+        <input type="hidden" asp-for="FechaHora" id="FechaHora" />
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-5">
+                <div class="card p-4 shadow-sm h-100 card-bento bg-white">
+                    <h4 class="fs-5 fw-bold mb-4" style="color: var(--estetica-primary);">Datos de la Reserva</h4>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Clienta</label>
+                        <div class="form-control form-control-lg bg-light text-secondary rounded-3 border-0 fw-semibold">
+                            @Model.ClienteNombre
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Celular</label>
+                        <div class="form-control form-control-lg bg-light text-secondary rounded-3 border-0">
+							@Model.ClienteTelefono
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Servicio Contratado</label>
+                        <div class="form-control form-control-lg bg-light rounded-3 border-0 fw-bold" style="color: var(--estetica-primary);">
+                            @Model.Servicio?.Nombre
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-3 text-center" style="background-color: var(--estetica-primary-light); color: var(--estetica-primary)">
+                        <small class="d-block fw-bold text-uppercase" style="font-size: 0.7rem;">Horario Actual</small>
+                        <span class="fw-bold">@Model.FechaHora.ToString("dd/MM/yyyy - HH:mm") hs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-7">
+                <div class="card p-4 shadow-sm h-100 card-bento bg-white">
+                    <h4 class="fs-5 fw-bold mb-4" style="color: var(--estetica-primary);">Nueva Fecha y Horario</h4>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">Seleccionar Nuevo Día</label>
+                        <input type="date" id="fechaSeleccionada" class="form-control form-control-lg rounded-3" min="@DateTime.Now.ToString("yyyy-MM-dd")" value="@Model.FechaHora.ToString("yyyy-MM-dd")" />
+                    </div>
+
+                    <div>
+                        <label class="form-label small fw-bold text-muted d-block mb-3">Horarios Disponibles para ese día</label>
+
+                        <div id="contenedorHorarios" class="row row-cols-3 g-2">
+                            <div class="col-12 text-center text-muted py-3">
+                                <small>Cargando horarios para la fecha seleccionada...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-end">
+                    <a asp-action="Index" class="btn btn-light py-3 px-4 rounded-3 fw-bold text-secondary border order-2 order-sm-1">
+                        Cancelar y Volver
+                    </a>
+                    <button type="submit" class="btn btn-estetica-primary py-3 px-5 rounded-3 fw-bold order-1 order-sm-2 shadow-sm">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </form>
 </div>
 
 <div>
@@ -51,4 +100,63 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        document.getElementById("fechaSeleccionada").addEventListener("change", function () {
+            const fecha = this.value;
+            const contenedor = document.getElementById("contenedorHorarios");
+
+            if (!fecha) return;
+
+            contenedor.innerHTML = '<span style="color: var(--estetica-primary);">Buscando horarios...</span>';
+
+            // Llamamos al método del controlador pasándole la fecha
+            fetch(`/Turno/ObtenerHorariosDisponibles?fecha=${fecha}`)
+                .then(response => response.json())
+                .then(horarios => {
+                    contenedor.innerHTML = ""; // Limpiamos el mensaje de carga
+
+                    if (horarios.length === 0) {
+                        contenedor.innerHTML = '<span class="text-danger">No hay horarios disponibles para este día.</span>';
+                        return;
+                    }
+
+                    // Dibujamos una pastilla/botón por cada horario disponible
+                    horarios.forEach(hora => {
+                        const columna = document.createElement("div");
+                        columna.className = "col"; // Para que se acomode perfecto en la grilla row-cols-3
+
+                        const boton = document.createElement("button");
+                        boton.type = "button";
+                        boton.className = "w-full btn btn-light border rounded-pill py-2 fw-semibold pastilla-horario";
+                        boton.style.color = "var(--estetica-primary)";
+                        boton.innerText = hora;
+
+                        // Al hacer click en la pastilla
+                        boton.addEventListener("click", function () {
+                            // Deseleccionar el botón anterior si lo hubiera
+                            document.querySelectorAll(".pastilla-horario").forEach(b => {
+                            b.style.backgroundColor = "#ffffff";
+                            b.style.color = "var(--estetica-dark)";
+                            b.style.borderColor = "#dee2e6";
+                            });
+                            // 2. Seleccionar el actual con el color Rosa Viejo de la estética
+                            this.style.backgroundColor = "var(--estetica-primary)";
+                            this.style.color = "#ffffff";
+                            this.style.borderColor = "var(--estetica-primary)";
+
+                            // Guardamos la combinación de Fecha + Hora en el input oculto
+                            document.getElementById("FechaHora").value = `${fecha}T${hora}:00`;
+                        });
+
+                        contenedor.appendChild(boton);
+                    });
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    contenedor.innerHTML = '<span class="text-danger">Error al cargar horarios.</span>';
+                });
+        });
+        document.getElementById("fechaSeleccionada").dispatchEvent(new Event('change'));
+    </script>
 }

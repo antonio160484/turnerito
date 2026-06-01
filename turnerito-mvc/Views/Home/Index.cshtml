@@ -1,8 +1,93 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Bienvenidos";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-5" style="max-width: 900px;">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card p-5 text-center shadow-sm card-bento border-0 text-white"
+                 style="background: linear-gradient(135deg, var(--estetica-primary) 0%, #855F60 100%);">
+                <span class="material-symbols-outlined display-3 mb-3" style="opacity: 0.9;">spa</span>
+                <h1 class="display-5 fw-bold mb-2">Tu momento de relax</h1>
+                <p class="fs-5 mb-4 fw-light" style="opacity: 0.9;">Reservá tu turno online en menos de un minuto y regalate ese mimo que te merecés.</p>
+
+                <div class="d-flex justify-content-center">
+                    <a asp-controller="Turno" asp-action="Create"
+                       class="btn btn-light btn-lg px-5 py-3 rounded-pill fw-bold shadow"
+                       style="color: var(--estetica-primary); transition: transform 0.2s;">
+                        <span class="material-symbols-outlined align-middle me-2">calendar_month</span>
+                        Agendar un Turno Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card p-4 shadow-sm h-100 card-bento d-flex flex-column justify-content-between">
+                <div>
+                    <div class="bg-estetica-pill p-3 rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <h3 class="fs-5 fw-bold mb-2">Horarios</h3>
+                    <p class="text-muted small mb-1">Martes a Sábados</p>
+                    <p class="fw-bold text-dark mb-0">09:00 a 20:00 hs</p>
+                </div>
+                <div class="pt-3 border-t mt-3">
+                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 small fw-bold">Abierto Ahora</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-8">
+            <div class="card p-4 shadow-sm h-100 card-bento">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="bg-estetica-pill p-3 rounded-3 d-inline-flex align-items-center justify-content-center">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                    </div>
+                    <div>
+                        <h3 class="fs-5 fw-bold mb-0">Tratamientos Destacados</h3>
+                        <small class="text-muted">Resultados reales, cuidado profesional.</small>
+                    </div>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-12 d-flex justify-content-between align-items-center p-2 rounded-3 hover-gris" style="background-color: var(--estetica-bg);">
+                        <span class="fw-semibold text-dark ps-2">Limpieza Facial Profunda</span>
+                        <span class="badge bg-white text-secondary border rounded-pill px-3 py-2 fw-bold">$12.000</span>
+                    </div>
+                    <div class="col-12 d-flex justify-content-between align-items-center p-2 rounded-3 hover-gris" style="background-color: var(--estetica-bg);">
+                        <span class="fw-semibold text-dark ps-2">Peeling Químico</span>
+                        <span class="badge bg-white text-secondary border rounded-pill px-3 py-2 fw-bold">$15.000</span>
+                    </div>
+                    <div class="col-12 d-flex justify-content-between align-items-center p-2 rounded-3 hover-gris" style="background-color: var(--estetica-bg);">
+                        <span class="fw-semibold text-dark ps-2">Masaje Descontracturante</span>
+                        <span class="badge bg-white text-secondary border rounded-pill px-3 py-2 fw-bold">$14.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-4 shadow-sm card-bento border-start border-4" style="border-left-color: var(--estetica-primary) !important;">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-estetica-pill p-3 rounded-3 d-inline-flex align-items-center justify-content-center">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <div>
+                            <h4 class="fs-6 fw-bold mb-0">¿Dónde estamos?</h4>
+                            <p class="text-muted mb-0 small">Av. Libertador 4502, Palermo - Buenos Aires</p>
+                        </div>
+                    </div>
+                    <span class="text-muted small fst-italic">Atendemos únicamente con turno previo.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>

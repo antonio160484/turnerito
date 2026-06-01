@@ -1,54 +1,98 @@
 ﻿@model turnerito_mvc.Models.Turno
 
+
+
 @{
-	ViewData["Title"] = "Create";
+	ViewData["Title"] = "Nuevo Turno";
 }
 
-<h1>Create</h1>
+<div class="container py-5" style="max-width: 900px;">
 
-<h4>Turno</h4>
-<hr />
-<div class="row">
-	<div class="col-md-4">
-		<form asp-action="Create">
-			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-			<div class="form-group mb-3">
-				<label class="control-label">Seleccioná el Día</label>
-				<input type="date" id="fechaSeleccionada" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
-			</div>
+	<!-- Encabezado de la página -->
+	<div class="text-center text-md-start mb-4">
+		<h2 class="display-6 fw-bold text-dark mb-1">Agendar Turno</h2>
+		<p class="text-muted fw-semibold">Completá los datos para la reserva de la clienta.</p>
+	</div>
 
-			<div class="form-group mb-3">
-				<label class="control-label">Horarios Disponibles</label>
-				<div id="contenedorHorarios" class="d-flex flex-wrap gap-2">
-					<span class="text-muted">Seleccioná un día para ver los horarios...</span>
+	<!-- Formulario conectado a tu Controlador -->
+	<form asp-action="Create" method="post">
+		<input type="hidden" asp-for="FechaHora" id="FechaHora" />
+		<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+		<div class="row g-4">
+
+			<!-- Columna Izquierda: Datos de la Clienta (Bento Card) -->
+			<div class="col-12 col-md-5">
+				<div class="card p-4 shadow-sm h-100 card-bento">
+					<h4 class="fs-5 fw-bold mb-4" style="color: var(--estetica-primary);">1. Datos Personales</h4>
+
+					<div class="mb-3">
+						<label asp-for="ClienteNombre" class="form-label small fw-bold text-muted">Nombre de la Clienta</label>
+						<input asp-for="ClienteNombre" class="form-control form-control-lg rounded-3" placeholder="Ej: Ana Pérez" />
+						<span asp-validation-for="ClienteNombre" class="text-danger small"></span>
+					</div>
+
+					<div class="mb-3">
+						<label asp-for="ClienteTelefono" class="form-label small fw-bold text-muted">Celular / WhatsApp</label>
+						<input asp-for="ClienteTelefono" class="form-control form-control-lg rounded-3" placeholder="Ej: 11 2345 6789" />
+						<span asp-validation-for="ClienteTelefono" class="text-danger small"></span>
+					</div>
+
+					<div class="mb-3">
+						<label asp-for="ServicioId" class="form-label small fw-bold text-muted">Tratamiento / Servicio</label>
+						<select asp-for="ServicioId" asp-items="ViewBag.Servicios" class="form-select form-control-lg rounded-3">
+							<option value="">-- Seleccionar Servicio --</option>
+						</select>
+						<span asp-validation-for="ServicioId" class="text-danger small"></span>
+					</div>
 				</div>
 			</div>
 
-			<input type="hidden" id="FechaHora" name="FechaHora" />
-			<div class="form-group">
-				<label asp-for="ClienteNombre" class="control-label"></label>
-				<input asp-for="ClienteNombre" class="form-control" />
-				<span asp-validation-for="ClienteNombre" class="text-danger"></span>
+			<!-- Columna Derecha: Agenda, Fecha y Pastillas de Horarios (Bento Card) -->
+			<div class="col-12 col-md-7">
+				<div class="card p-4 shadow-sm h-100 card-bento">
+					<h4 class="fs-5 fw-bold mb-4" style="color: var(--estetica-primary);">2. Fecha y Horario</h4>
+
+					<!-- Input de Fecha -->
+					<div class="mb-4">
+						<label asp-for="FechaHora" class="form-label small fw-bold text-muted">Seleccionar Día</label>
+						<input type="date" id="fechaSeleccionada" class="form-control form-control-lg rounded-3" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+					</div>
+
+					<!-- Contenedor dinámico para tus pastillas de JavaScript -->
+					<div>
+						<label class="form-label small fw-bold text-muted d-block mb-3">Horarios Disponibles</label>
+
+						<!-- Aquí tu JS inyectará las pastillas. Te dejo una simulación de estructura para que veas cómo se asocia al CSS: -->
+						<div id="contenedorHorarios" class="row row-cols-3 g-2">
+							<!-- Tu Javascript va a pintar bloques EXACTAMENTE como este por cada horario libre: -->
+							<div class="col">
+								<input type="radio" name="hora" id="hora" class="btn-check-horario" required>
+								<label for="hora_0930" class="label-horario">09:30</label>
+							</div>
+
+							<div class="col-12 text-center text-muted py-3">
+								<small>Seleccioná una fecha para cargar los horarios.</small>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
-			@*   <div class="form-group">
-                <label asp-for="Apellido" class="control-label"></label>
-                <input asp-for="Apellido" class="form-control" />
-                <span asp-validation-for="Apellido" class="text-danger"></span>
-            </div> *@
-			<div class="form-group">
-				<label asp-for="ClienteTelefono" class="control-label"></label>
-				<input asp-for="ClienteTelefono" class="form-control" />
-				<span asp-validation-for="ClienteTelefono" class="text-danger"></span>
+
+			<!-- Fila Inferior: Botonera de Envío -->
+			<div class="col-12 mt-4">
+				<div class="d-flex flex-column flex-sm-row gap-3 justify-content-end">
+					<a asp-action="Index" class="btn btn-light py-3 px-4 rounded-3 fw-bold text-secondary border order-2 order-sm-1">
+						Volver a la Agenda
+					</a>
+					<button type="submit" class="btn btn-estetica-primary py-3 px-5 rounded-3 fw-bold order-1 order-sm-2 shadow-sm">
+						Confirmar Reserva
+					</button>
+				</div>
 			</div>
-			<div class="form-group">
-				<label asp-for="ProfesionalId" class="control-label"></label>
-				<select asp-for="ProfesionalId" class="form-control" asp-items="ViewBag.ProfesionalId"></select>
-			</div>
-			<div class="form-group">
-				<input type="submit" value="Create" class="btn btn-primary" />
-			</div>
-		</form>
-	</div>
+
+		</div>
+	</form>
 </div>
 
 <div>
@@ -59,51 +103,61 @@
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
-    <script>
-        document.getElementById("fechaSeleccionada").addEventListener("change", function () {
-            const fecha = this.value;
-            const contenedor = document.getElementById("contenedorHorarios");
-            
-            if (!fecha) return;
+	<script>
+		document.getElementById("fechaSeleccionada").addEventListener("change", function () {
+			const fecha = this.value;
+			const contenedor = document.getElementById("contenedorHorarios");
 
-            contenedor.innerHTML = '<span class="text-primary">Buscando horarios...</span>';
+			if (!fecha) return;
 
-            // Llamamos al método del controlador pasándole la fecha
-            fetch(`/Turno/ObtenerHorariosDisponibles?fecha=${fecha}`)
-                .then(response => response.json())
-                .then(horarios => {
-                    contenedor.innerHTML = ""; // Limpiamos el mensaje de carga
+			contenedor.innerHTML = '<span style="color: var(--estetica-primary);">Buscando horarios...</span>';
 
-                    if (horarios.length === 0) {
-                        contenedor.innerHTML = '<span class="text-danger">No hay horarios disponibles para este día.</span>';
-                        return;
-                    }
+			// Llamamos al método del controlador pasándole la fecha
+			fetch(`/Turno/ObtenerHorariosDisponibles?fecha=${fecha}`)
+				.then(response => response.json())
+				.then(horarios => {
+					contenedor.innerHTML = ""; // Limpiamos el mensaje de carga
 
-                    // Dibujamos una pastilla/botón por cada horario disponible
-                    horarios.forEach(hora => {
-                        const boton = document.createElement("button");
-                        boton.type = "button";
-                        boton.className = "btn btn-outline-primary m-1 pastilla-horario";
-                        boton.innerText = hora;
-                        
-                        // Al hacer click en la pastilla
-                        boton.addEventListener("click", function () {
-                            // Deseleccionar el botón anterior si lo hubiera
-                            document.querySelectorAll(".pastilla-horario").forEach(b => b.classList.replace("btn-primary", "btn-outline-primary"));
-                            // Seleccionar el actual
-                            this.classList.replace("btn-outline-primary", "btn-primary");
-                            
-                            // Guardamos la combinación de Fecha + Hora en el input oculto
-                            document.getElementById("FechaHora").value = `${fecha}T${hora}:00`;
-                        });
+					if (horarios.length === 0) {
+						contenedor.innerHTML = '<span class="text-danger">No hay horarios disponibles para este día.</span>';
+						return;
+					}
 
-                        contenedor.appendChild(boton);
-                    });
-                })
-                .catch(error => {
-                    console.error("Error:", error);
-                    contenedor.innerHTML = '<span class="text-danger">Error al cargar horarios.</span>';
-                });
-        });
-    </script>
+					// Dibujamos una pastilla/botón por cada horario disponible
+					horarios.forEach(hora => {
+						const columna = document.createElement("div");
+						columna.className = "col"; // Para que se acomode perfecto en la grilla row-cols-3
+
+						const boton = document.createElement("button");
+						boton.type = "button";
+						boton.className = "w-full btn btn-light border rounded-pill py-2 fw-semibold pastilla-horario";
+						boton.style.color = "var(--estetica-primary)";						
+						boton.innerText = hora;
+
+						// Al hacer click en la pastilla
+						boton.addEventListener("click", function () {
+							// Deseleccionar el botón anterior si lo hubiera
+							document.querySelectorAll(".pastilla-horario").forEach(b => {
+							b.style.backgroundColor = "#ffffff";
+							b.style.color = "var(--estetica-dark)";
+							b.style.borderColor = "#dee2e6";
+							});
+							// 2. Seleccionar el actual con el color Rosa Viejo de la estética
+							this.style.backgroundColor = "var(--estetica-primary)";
+							this.style.color = "#ffffff";
+							this.style.borderColor = "var(--estetica-primary)";
+
+							// Guardamos la combinación de Fecha + Hora en el input oculto
+							document.getElementById("FechaHora").value = `${fecha}T${hora}:00`;
+						});
+
+						contenedor.appendChild(boton);
+					});
+				})
+				.catch(error => {
+					console.error("Error:", error);
+					contenedor.innerHTML = '<span class="text-danger">Error al cargar horarios.</span>';
+				});
+		});
+	</script>
 }
