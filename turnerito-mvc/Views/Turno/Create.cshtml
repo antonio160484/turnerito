@@ -82,8 +82,8 @@
 			<!-- Fila Inferior: Botonera de Envío -->
 			<div class="col-12 mt-4">
 				<div class="d-flex flex-column flex-sm-row gap-3 justify-content-end">
-					<a asp-action="Index" class="btn btn-light py-3 px-4 rounded-3 fw-bold text-secondary border order-2 order-sm-1">
-						Volver a la Agenda
+					<a asp-controller="Home" asp-action="Index" class="btn btn-light py-3 px-4 rounded-3 fw-bold text-secondary border order-2 order-sm-1">
+						Volver al Inicio
 					</a>
 					<button type="submit" class="btn btn-estetica-primary py-3 px-5 rounded-3 fw-bold order-1 order-sm-2 shadow-sm">
 						Confirmar Reserva
@@ -93,10 +93,6 @@
 
 		</div>
 	</form>
-</div>
-
-<div>
-	<a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

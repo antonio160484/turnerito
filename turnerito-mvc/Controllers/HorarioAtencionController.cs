@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,7 @@ using turnerito_mvc.Models;
 
 namespace turnerito_mvc.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class HorarioAtencionController : Controller
     {
         private readonly TurneritoDbContext _context;
@@ -49,16 +51,7 @@ namespace turnerito_mvc.Controllers
         public IActionResult Create()
         {
             ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id");
-            ViewBag.DiaSemana = new SelectList(new[]
-            {
-                new{Value = DayOfWeek.Monday, Text = "Lunes"},
-                new{Value = DayOfWeek.Tuesday, Text = "Martes"},
-                new{Value = DayOfWeek.Wednesday, Text = "Miércoles"},
-                new{Value = DayOfWeek.Thursday, Text = "Jueves"},
-                new{Value = DayOfWeek.Friday, Text = "Viernes"},
-                new{Value = DayOfWeek.Saturday, Text = "Sábado"},
-                new{Value = DayOfWeek.Sunday, Text = "Domingo"}
-            }, "Value", "Text");
+            ViewBag.DiaSemana = ObtenerDiasSemana();
             return View();
         }
 
@@ -77,6 +70,7 @@ namespace turnerito_mvc.Controllers
                 return RedirectToAction(nameof(Index));
             }
             //ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId  );
+            ViewBag.DiaSemana = ObtenerDiasSemana(horarioAtencion.Dia);
             return View(horarioAtencion);
         }
 
@@ -94,6 +88,7 @@ namespace turnerito_mvc.Controllers
                 return NotFound();
             }
             ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId);
+            ViewBag.DiaSemana = ObtenerDiasSemana(horarioAtencion.Dia);
             return View(horarioAtencion);
         }
 
@@ -102,7 +97,7 @@ namespace turnerito_mvc.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Dia,HoraInicio,HoraFin,DuracionTurno,UsuarioId")] HorarioAtencion horarioAtencion)
+        public async Task<IActionResult> Edit(int id, HorarioAtencion horarioAtencion)
         {
             if (id != horarioAtencion.Id)
             {
@@ -130,6 +125,7 @@ namespace turnerito_mvc.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["ProfesionalId"] = new SelectList(_context.Users, "Id", "Id", horarioAtencion.ProfesionalId);
+            ViewBag.DiaSemana = ObtenerDiasSemana(horarioAtencion.Dia);
             return View(horarioAtencion);
         }
 
@@ -170,6 +166,22 @@ namespace turnerito_mvc.Controllers
         private bool HorarioAtencionExists(int id)
         {
             return _context.HorariosAtencion.Any(e => e.Id == id);
+        }
+
+        private static SelectList ObtenerDiasSemana(DayOfWeek? diaSeleccionado = null)
+        {
+            var dias = new[]
+            {
+                new { Value = DayOfWeek.Monday, Text = "Lunes" },
+                new { Value = DayOfWeek.Tuesday, Text = "Martes" },
+                new { Value = DayOfWeek.Wednesday, Text = "Miércoles" },
+                new { Value = DayOfWeek.Thursday, Text = "Jueves" },
+                new { Value = DayOfWeek.Friday, Text = "Viernes" },
+                new { Value = DayOfWeek.Saturday, Text = "Sábado" },
+                new { Value = DayOfWeek.Sunday, Text = "Domingo" }
+            };
+
+            return new SelectList(dias, "Value", "Text", diaSeleccionado);
         }
     }
 }

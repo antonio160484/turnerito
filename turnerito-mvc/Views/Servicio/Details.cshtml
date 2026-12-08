@@ -1,24 +1,22 @@
-﻿@model turnerito_mvc.Models.Servicio
+@model turnerito_mvc.Models.Servicio
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalle del servicio";
 }
 
-<h1>Details</h1>
+<div class="container py-5" style="max-width: 700px;">
+    <div class="mb-4">
+        <span class="d-inline-block bg-estetica-pill rounded-pill px-3 py-2 small fw-bold text-uppercase mb-2">Panel de administración</span>
+        <h1 class="display-6 fw-bold mb-1">Detalle del servicio</h1>
+        <p class="text-muted mb-0">Información del tratamiento seleccionado.</p>
+    </div>
 
-<div>
-    <h4>Servicio</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <div class="card card-bento border-0 shadow-sm p-4 p-md-5">
+        <small class="text-muted fw-bold text-uppercase mb-2">Nombre del servicio</small>
+        <h2 class="h3 fw-bold mb-4" style="color:var(--estetica-primary);">@Model.Nombre</h2>
+        <div class="d-flex flex-column flex-sm-row gap-3">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-estetica-primary rounded-3 px-4 py-3 fw-bold">Editar servicio</a>
+            <a asp-action="Index" class="btn btn-light border rounded-3 px-4 py-3 fw-bold">Volver al listado</a>
+        </div>
+    </div>
 </div>

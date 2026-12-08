@@ -1,59 +1,293 @@
-﻿@model IEnumerable<turnerito_mvc.Models.Turno>
+@using System.Globalization
+@model turnerito_mvc.Models.AgendaViewModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Agenda";
+    var cultura = CultureInfo.GetCultureInfo("es-AR");
+    var hoy = DateTime.Today;
+
+    DateTime fechaAnterior;
+    DateTime fechaSiguiente;
+    string tituloPeriodo;
+
+    if (Model.Vista == "semana")
+    {
+        fechaAnterior = Model.FechaReferencia.AddDays(-7);
+        fechaSiguiente = Model.FechaReferencia.AddDays(7);
+        tituloPeriodo = $"{Model.InicioPeriodo.ToString("dd MMM", cultura)} — {Model.FinPeriodo.AddDays(-1).ToString("dd MMM yyyy", cultura)}";
+    }
+    else if (Model.Vista == "mes")
+    {
+        fechaAnterior = Model.FechaReferencia.AddMonths(-1);
+        fechaSiguiente = Model.FechaReferencia.AddMonths(1);
+        tituloPeriodo = Model.InicioPeriodo.ToString("MMMM yyyy", cultura);
+    }
+    else
+    {
+        fechaAnterior = Model.FechaReferencia.AddDays(-1);
+        fechaSiguiente = Model.FechaReferencia.AddDays(1);
+        tituloPeriodo = Model.FechaReferencia.ToString("dddd, dd 'de' MMMM 'de' yyyy", cultura);
+    }
+
+    tituloPeriodo = cultura.TextInfo.ToTitleCase(tituloPeriodo);
 }
 
-<h1>Index</h1>
+<style>
+    .agenda-toolbar,
+    .agenda-panel {
+        border-radius: 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        background: #fff;
+    }
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.FechaHora)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClienteNombre)
-            </th>
-           @*  <th>
-                @Html.DisplayNameFor(model => model.ClienteApellido)
-            </th> *@
-            <th>
-                @Html.DisplayNameFor(model => model.ClienteTelefono)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Profesional)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaHora)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ClienteNombre)
-            </td>
-           @*  <td>
-                @Html.DisplayFor(modelItem => item.Apellido)
-            </td> *@
-            <td>
-                @Html.DisplayFor(modelItem => item.ClienteTelefono)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Profesional.Id)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    .agenda-selector .btn.active {
+        background-color: var(--estetica-primary);
+        border-color: var(--estetica-primary);
+        color: #fff;
+    }
+
+    .agenda-turno {
+        border-left: 4px solid var(--estetica-primary) !important;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .agenda-turno:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 .35rem 1rem rgba(58, 50, 50, .08) !important;
+    }
+
+    .agenda-week-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(175px, 1fr));
+        min-width: 1225px;
+    }
+
+    .agenda-week-day {
+        min-height: 420px;
+        border-right: 1px solid #eee7e6;
+    }
+
+    .agenda-week-day:last-child {
+        border-right: 0;
+    }
+
+    .agenda-month-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(125px, 1fr));
+        min-width: 875px;
+    }
+
+    .agenda-month-header {
+        padding: .75rem;
+        background: var(--estetica-primary-light);
+        color: var(--estetica-primary);
+        font-size: .75rem;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: .04rem;
+    }
+
+    .agenda-month-day {
+        min-height: 135px;
+        padding: .65rem;
+        border-top: 1px solid #eee7e6;
+        border-right: 1px solid #eee7e6;
+        background: #fff;
+    }
+
+    .agenda-month-day:nth-child(7n) {
+        border-right: 0;
+    }
+
+    .agenda-month-day.fuera-mes {
+        background: #faf9f9;
+        color: #aaa;
+    }
+
+    .agenda-hoy {
+        box-shadow: inset 0 0 0 2px var(--estetica-primary);
+    }
+
+    .agenda-dia-numero {
+        width: 1.9rem;
+        height: 1.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: 700;
+    }
+
+    .agenda-hoy .agenda-dia-numero {
+        background: var(--estetica-primary);
+        color: #fff;
+    }
+
+    .agenda-pill {
+        display: block;
+        padding: .35rem .45rem;
+        margin-top: .4rem;
+        border-radius: .5rem;
+        background: var(--estetica-primary-light);
+        color: var(--estetica-dark);
+        font-size: .75rem;
+        line-height: 1.25;
+        text-decoration: none;
+        overflow: hidden;
+    }
+
+    .agenda-pill:hover {
+        background: var(--estetica-primary);
+        color: #fff;
+    }
+</style>
+
+<div class="container-fluid py-4 px-0 px-md-3">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+            <span class="d-inline-block bg-estetica-pill rounded-pill px-3 py-2 small fw-bold text-uppercase mb-2">
+                Panel de administración
+            </span>
+            <h1 class="display-6 fw-bold mb-1">Agenda de turnos</h1>
+            <p class="text-muted mb-0">Consultá y administrá las reservas por día, semana o mes.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-estetica-primary rounded-3 px-4 py-3 fw-bold shadow-sm">
+            <span class="me-1" aria-hidden="true">＋</span> Nuevo turno
+        </a>
+    </div>
+
+    <div class="agenda-toolbar shadow-sm p-3 p-lg-4 mb-4">
+        <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3">
+            <div class="agenda-selector btn-group" role="group" aria-label="Seleccionar vista de agenda">
+                <a asp-action="Index" asp-route-vista="dia" asp-route-fecha="@Model.FechaReferencia.ToString("yyyy-MM-dd")"
+                   class="btn btn-outline-secondary px-4 @(Model.Vista == "dia" ? "active" : "")">Día</a>
+                <a asp-action="Index" asp-route-vista="semana" asp-route-fecha="@Model.FechaReferencia.ToString("yyyy-MM-dd")"
+                   class="btn btn-outline-secondary px-4 @(Model.Vista == "semana" ? "active" : "")">Semana</a>
+                <a asp-action="Index" asp-route-vista="mes" asp-route-fecha="@Model.FechaReferencia.ToString("yyyy-MM-dd")"
+                   class="btn btn-outline-secondary px-4 @(Model.Vista == "mes" ? "active" : "")">Mes</a>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between justify-content-xl-end gap-2 flex-grow-1">
+                <a asp-action="Index" asp-route-vista="@Model.Vista" asp-route-fecha="@fechaAnterior.ToString("yyyy-MM-dd")"
+                   class="btn btn-light border rounded-3" aria-label="Período anterior">&#8249;</a>
+                <div class="text-center px-2" style="min-width: 240px;">
+                    <h2 class="h5 fw-bold mb-0">@tituloPeriodo</h2>
+                    <small class="text-muted">@Model.Turnos.Count turno@(Model.Turnos.Count == 1 ? "" : "s")</small>
+                </div>
+                <a asp-action="Index" asp-route-vista="@Model.Vista" asp-route-fecha="@fechaSiguiente.ToString("yyyy-MM-dd")"
+                   class="btn btn-light border rounded-3" aria-label="Período siguiente">&#8250;</a>
+                <a asp-action="Index" asp-route-vista="@Model.Vista" asp-route-fecha="@hoy.ToString("yyyy-MM-dd")"
+                   class="btn btn-light border rounded-3 fw-semibold ms-1">Hoy</a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Vista == "dia")
+    {
+        <div class="agenda-panel shadow-sm p-3 p-md-4">
+            @if (Model.Turnos.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <div class="bg-estetica-pill rounded-circle d-inline-flex align-items-center justify-content-center fs-2 mb-3"
+                         style="width: 4.5rem; height: 4.5rem;" aria-hidden="true">&#128197;</div>
+                    <h3 class="h5 fw-bold">No hay turnos para este día</h3>
+                    <p class="text-muted mb-0">Podés seleccionar otra fecha o crear una nueva reserva.</p>
+                </div>
+            }
+            else
+            {
+                <div class="d-grid gap-3">
+                    @foreach (var turno in Model.Turnos)
+                    {
+                        <article class="agenda-turno card border-0 bg-light p-3 p-md-4 shadow-sm">
+                            <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+                                <div class="text-center rounded-3 p-3 bg-white" style="min-width: 105px;">
+                                    <div class="h4 fw-bold mb-0" style="color: var(--estetica-primary);">@turno.FechaHora.ToString("HH:mm")</div>
+                                    <small class="text-muted">horas</small>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h3 class="h5 fw-bold mb-1">@turno.ClienteNombre</h3>
+                                    <div class="text-muted small">
+                                        <span class="me-3">@(turno.Servicio?.Nombre ?? "Servicio sin especificar")</span>
+                                        <span>@turno.ClienteTelefono</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a asp-action="Details" asp-route-id="@turno.Id" class="btn btn-light border rounded-3">Ver</a>
+                                    <a asp-action="Edit" asp-route-id="@turno.Id" class="btn btn-estetica-primary rounded-3">Reprogramar</a>
+                                    <a asp-action="Delete" asp-route-id="@turno.Id" class="btn btn-outline-danger rounded-3">Cancelar</a>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else if (Model.Vista == "semana")
+    {
+        <div class="agenda-panel shadow-sm overflow-auto">
+            <div class="agenda-week-grid">
+                @for (var indice = 0; indice < 7; indice++)
+                {
+                    var dia = Model.InicioPeriodo.AddDays(indice);
+                    var turnosDia = Model.Turnos.Where(t => t.FechaHora.Date == dia.Date).ToList();
+                    <section class="agenda-week-day p-3 @(dia == hoy ? "agenda-hoy" : "")">
+                        <div class="text-center border-bottom pb-3 mb-3">
+                            <div class="small text-uppercase text-muted fw-bold">@dia.ToString("ddd", cultura)</div>
+                            <div class="agenda-dia-numero mx-auto mt-1">@dia.Day</div>
+                        </div>
+                        @if (turnosDia.Count == 0)
+                        {
+                            <p class="small text-muted text-center py-3">Sin turnos</p>
+                        }
+                        else
+                        {
+                            @foreach (var turno in turnosDia)
+                            {
+                                <a asp-action="Details" asp-route-id="@turno.Id" class="agenda-pill p-2 mb-2">
+                                    <strong class="d-block">@turno.FechaHora.ToString("HH:mm") · @turno.ClienteNombre</strong>
+                                    <span>@(turno.Servicio?.Nombre ?? "Sin servicio")</span>
+                                </a>
+                            }
+                        }
+                    </section>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        var desplazamiento = ((int)Model.InicioPeriodo.DayOfWeek + 6) % 7;
+        var inicioGrilla = Model.InicioPeriodo.AddDays(-desplazamiento);
+        var ultimoDiaMes = Model.FinPeriodo.AddDays(-1);
+        var diasHastaDomingo = (7 - (int)ultimoDiaMes.DayOfWeek) % 7;
+        var finGrilla = Model.FinPeriodo.AddDays(diasHastaDomingo);
+        var cantidadDias = (finGrilla - inicioGrilla).Days;
+
+        <div class="agenda-panel shadow-sm overflow-auto">
+            <div class="agenda-month-grid">
+                @foreach (var nombreDia in new[] { "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom" })
+                {
+                    <div class="agenda-month-header">@nombreDia</div>
+                }
+                @for (var indice = 0; indice < cantidadDias; indice++)
+                {
+                    var dia = inicioGrilla.AddDays(indice);
+                    var turnosDia = Model.Turnos.Where(t => t.FechaHora.Date == dia.Date).ToList();
+                    var fueraMes = dia.Month != Model.InicioPeriodo.Month;
+                    <section class="agenda-month-day @(fueraMes ? "fuera-mes" : "") @(dia == hoy ? "agenda-hoy" : "")">
+                        <span class="agenda-dia-numero">@dia.Day</span>
+                        @foreach (var turno in turnosDia)
+                        {
+                            <a asp-action="Details" asp-route-id="@turno.Id" class="agenda-pill" title="@turno.ClienteNombre">
+                                <strong>@turno.FechaHora.ToString("HH:mm")</strong> @turno.ClienteNombre
+                            </a>
+                        }
+                    </section>
+                }
+            </div>
+        </div>
+    }
+</div>

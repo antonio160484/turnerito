@@ -1,34 +1,29 @@
-﻿@model turnerito_mvc.Models.Servicio
+@model turnerito_mvc.Models.Servicio
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar servicio";
 }
 
-<h1>Edit</h1>
-
-<h4>Servicio</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" />
-                <span asp-validation-for="Nombre" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="container py-5" style="max-width: 700px;">
+    <div class="mb-4">
+        <span class="d-inline-block bg-estetica-pill rounded-pill px-3 py-2 small fw-bold text-uppercase mb-2">Panel de administración</span>
+        <h1 class="display-6 fw-bold mb-1">Editar servicio</h1>
+        <p class="text-muted mb-0">Actualizá el nombre que verán las personas al reservar.</p>
     </div>
+
+    <form asp-action="Edit" method="post" class="card card-bento border-0 shadow-sm p-4 p-md-5">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-4">
+            <label asp-for="Nombre" class="form-label fw-bold text-muted">Nombre del servicio</label>
+            <input asp-for="Nombre" class="form-control form-control-lg rounded-3" autofocus />
+            <span asp-validation-for="Nombre" class="text-danger small"></span>
+        </div>
+        <div class="d-flex flex-column flex-sm-row justify-content-end gap-3">
+            <a asp-action="Index" class="btn btn-light border rounded-3 px-4 py-3 fw-bold order-2 order-sm-1">Volver</a>
+            <button type="submit" class="btn btn-estetica-primary rounded-3 px-5 py-3 fw-bold order-1 order-sm-2">Guardar cambios</button>
+        </div>
+    </form>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

@@ -1,59 +1,61 @@
-﻿@model IEnumerable<turnerito_mvc.Models.HorarioAtencion>
+@model IEnumerable<turnerito_mvc.Models.HorarioAtencion>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Horarios de atención";
 }
 
-<h1>Index</h1>
+<div class="container py-5" style="max-width: 1100px;">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <span class="d-inline-block bg-estetica-pill rounded-pill px-3 py-2 small fw-bold text-uppercase mb-2">Panel de administración</span>
+            <h1 class="display-6 fw-bold mb-1">Horarios de atención</h1>
+            <p class="text-muted mb-0">Configurá los días, franjas horarias y duración de los turnos.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-estetica-primary rounded-3 px-4 py-3 fw-bold shadow-sm">＋ Agregar horario</a>
+    </div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Dia)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.HoraInicio)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.HoraFin)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DuracionTurno)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Profesional)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Dia)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.HoraInicio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.HoraFin)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DuracionTurno)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Profesional.Id)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="card card-bento border-0 shadow-sm overflow-hidden">
+        @if (!Model.Any())
+        {
+            <div class="text-center p-5">
+                <div class="bg-estetica-pill rounded-circle d-inline-flex align-items-center justify-content-center fs-2 mb-3" style="width:4.5rem;height:4.5rem;">&#128336;</div>
+                <h2 class="h5 fw-bold">Todavía no hay horarios configurados</h2>
+                <p class="text-muted mb-0">Agregá un día de atención para comenzar.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead style="background-color:var(--estetica-primary-light);">
+                        <tr>
+                            <th class="border-0 px-4 py-3">Día</th>
+                            <th class="border-0 px-4 py-3">Desde</th>
+                            <th class="border-0 px-4 py-3">Hasta</th>
+                            <th class="border-0 px-4 py-3">Duración</th>
+                            <th class="border-0 px-4 py-3 text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var horario in Model.OrderBy(h => ((int)h.Dia + 6) % 7))
+                        {
+                            <tr>
+                                <td class="px-4 py-3"><span class="badge bg-estetica-pill rounded-pill px-3 py-2">@horario.DiaEnCastellano</span></td>
+                                <td class="px-4 py-3 fw-semibold">@horario.HoraInicio.ToString(@"hh\:mm")</td>
+                                <td class="px-4 py-3 fw-semibold">@horario.HoraFin.ToString(@"hh\:mm")</td>
+                                <td class="px-4 py-3">@horario.DuracionTurno min</td>
+                                <td class="px-4 py-3">
+                                    <div class="d-flex justify-content-end gap-2 flex-wrap">
+                                        <a asp-action="Details" asp-route-id="@horario.Id" class="btn btn-light border btn-sm rounded-3">Ver</a>
+                                        <a asp-action="Edit" asp-route-id="@horario.Id" class="btn btn-estetica-primary btn-sm rounded-3">Editar</a>
+                                        <a asp-action="Delete" asp-route-id="@horario.Id" class="btn btn-outline-danger btn-sm rounded-3">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

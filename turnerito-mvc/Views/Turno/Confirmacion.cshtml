@@ -1,0 +1,68 @@
+@model turnerito_mvc.Models.Turno
+
+@{
+    ViewData["Title"] = "Turno confirmado";
+}
+
+<style>
+    .confirmacion-icono {
+        width: 4.5rem;
+        height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #d1e7dd;
+        color: #198754;
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .confirmacion-datos {
+        background-color: var(--estetica-bg);
+        border: 1px solid rgba(157, 115, 116, 0.15);
+    }
+</style>
+
+<div class="container py-5" style="max-width: 700px;">
+    <div class="card border-0 shadow-sm card-bento overflow-hidden">
+        <div class="text-center px-4 pt-5 pb-4">
+            <div class="confirmacion-icono mx-auto mb-3" aria-hidden="true">&#10003;</div>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-3">
+                Reserva confirmada
+            </span>
+            <h1 class="display-6 fw-bold mb-2">¡Tu turno quedó agendado!</h1>
+            <p class="text-muted mb-0">Guardá estos datos para recordar tu reserva.</p>
+        </div>
+
+        <div class="px-4 px-md-5 pb-4">
+            <div class="confirmacion-datos rounded-4 p-4">
+                <dl class="row mb-0 gy-3">
+                    <dt class="col-sm-4 text-muted fw-semibold">Nombre</dt>
+                    <dd class="col-sm-8 fw-bold mb-0">@Model.ClienteNombre</dd>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">Servicio</dt>
+                    <dd class="col-sm-8 fw-bold mb-0">@(Model.Servicio?.Nombre ?? "Sin especificar")</dd>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">Fecha</dt>
+                    <dd class="col-sm-8 fw-bold mb-0">@Model.FechaHora.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">Horario</dt>
+                    <dd class="col-sm-8 fw-bold mb-0">@Model.FechaHora.ToString("HH:mm") hs</dd>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">Teléfono</dt>
+                    <dd class="col-sm-8 fw-bold mb-0">@Model.ClienteTelefono</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="px-4 px-md-5 pb-5 text-center">
+            <a asp-controller="Home" asp-action="Index"
+               class="btn btn-estetica-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm"
+               aria-label="Aceptar y volver al inicio">
+                <span class="me-2" aria-hidden="true">&#10003;</span> OK
+            </a>
+            <p class="small text-muted mt-3 mb-0">Al presionar OK volverás a la pantalla de inicio.</p>
+        </div>
+    </div>
+</div>
